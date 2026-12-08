@@ -325,7 +325,7 @@ AccDescr @AccDescr = acc_descr acc_descr_value
 
 The lexer works in modes (`INITIAL` and the ones below). In each mode it tries the rules in this order and takes the first that matches; a rule may push a mode or pop back to the previous one. Rules without a token emit nothing.
 
-Modes: `INITIAL`, `string`, `md_string`, `acc_title`, `acc_descr`, `acc_descr_multiline`, `dir`, `text`, `ellipseText`, `trapText`, `edgeText`, `click`, `callbackname`, `callbackargs`, `shapeData`, `shapeDataStr`.
+Modes: `INITIAL`, `string`, `md_string`, `acc_title`, `acc_descr`, `acc_descr_multiline`, `dir`, `text`, `ellipseText`, `trapText`, `edgeText`, `click`, `callbackname`, `callbackargs`, `shapeData`, `shapeDataStr`, `shapeDataYaml`.
 
 | Modes | Token | Pattern | Action | Doc |
 | --- | --- | --- | --- | --- |
@@ -337,7 +337,10 @@ Modes: `INITIAL`, `string`, `md_string`, `acc_title`, `acc_descr`, `acc_descr_mu
 | acc_descr_multiline | — | `\}` | pop |  |
 | acc_descr_multiline | acc_descr_multiline_value | `[^}]*` |  |  |
 | INITIAL | SHAPE_DATA | `@\{` | push(shapeData) empty | Metadata `@{ … }`: YAML in braces; line breaks in a quoted value read as `<br/>`. |
+| shapeData | SHAPE_DATA | `(?<=(?:[[{,]\|[:-][\t ])[\t ]*)"` | push(shapeDataYaml) | A `"` after `{`, `[` or `,`, or after `:` or `-` and a blank, opens a YAML double-quoted value, where `\"` is a quote, not its end (v12 ended the value there). |
 | shapeData | SHAPE_DATA | `"` | push(shapeDataStr) |  |
+| shapeDataYaml | SHAPE_DATA | `"` | pop |  |
+| shapeDataYaml | SHAPE_DATA | `(?:[^"\\]\|\\[\s\S])+` | fold |  |
 | shapeDataStr | SHAPE_DATA | `"` | pop |  |
 | shapeDataStr | SHAPE_DATA | `[^"]+` | fold |  |
 | shapeData | SHAPE_DATA | `[^}^"]+` |  |  |

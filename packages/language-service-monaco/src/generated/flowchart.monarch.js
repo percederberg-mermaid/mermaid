@@ -2374,6 +2374,13 @@ export default {
         }
       ],
       [
+        "(?<=(?:[[{,]|[:-][\\t ])[\\t ]*)\"",
+        {
+          "token": "string",
+          "next": "@shapeDataYaml"
+        }
+      ],
+      [
         "\"",
         {
           "token": "string",
@@ -2514,6 +2521,131 @@ export default {
       ],
       [
         "[^\"]+",
+        {
+          "token": "string"
+        }
+      ],
+      [
+        "\"`",
+        {
+          "token": "string",
+          "next": "@md_string"
+        }
+      ],
+      [
+        "\"",
+        {
+          "token": "string",
+          "next": "@string"
+        }
+      ],
+      [
+        "\\s*~~~+\\s*",
+        {
+          "token": "operator"
+        }
+      ],
+      [
+        "\\(-",
+        {
+          "token": "delimiter",
+          "next": "@ellipseText"
+        }
+      ],
+      [
+        "\\(\\[",
+        {
+          "token": "delimiter",
+          "next": "@text"
+        }
+      ],
+      [
+        "\\[\\[",
+        {
+          "token": "delimiter",
+          "next": "@text"
+        }
+      ],
+      [
+        "\\[\\(",
+        {
+          "token": "delimiter",
+          "next": "@text"
+        }
+      ],
+      [
+        "\\(\\(\\(",
+        {
+          "token": "delimiter",
+          "next": "@text"
+        }
+      ],
+      [
+        "\\[\\/",
+        {
+          "token": "delimiter",
+          "next": "@trapText"
+        }
+      ],
+      [
+        "\\[\\\\",
+        {
+          "token": "delimiter",
+          "next": "@trapText"
+        }
+      ],
+      [
+        "\\|",
+        {
+          "token": "delimiter",
+          "next": "@text"
+        }
+      ],
+      [
+        "\\(",
+        {
+          "token": "delimiter",
+          "next": "@text"
+        }
+      ],
+      [
+        "\\[",
+        {
+          "token": "delimiter",
+          "next": "@text"
+        }
+      ],
+      [
+        "\\{",
+        {
+          "token": "delimiter",
+          "next": "@text"
+        }
+      ]
+    ],
+    "shapeDataYaml": [
+      [
+        "^[^\\S\\n]*%%(?!\\{)[^\\n]+",
+        {
+          "token": "comment"
+        }
+      ],
+      [
+        "[^\\S\\n]*%%\\{",
+        {
+          "token": "annotation",
+          "next": "@spanTrivia1"
+        }
+      ],
+      [
+        "\"",
+        {
+          "token": "string",
+          "next": "@pop"
+        }
+      ],
+      [
+        "(?:[^\"\\\\]|\\\\[\\s\\S])+",
         {
           "token": "string"
         }
